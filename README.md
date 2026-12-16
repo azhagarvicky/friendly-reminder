@@ -35,6 +35,39 @@ For reminders to be allowed to show desktop notifications, serve it over
 **HTTPS** (or `localhost`). Everything else works over plain HTTP, and from a
 `file://` path too.
 
+## Deploying it
+
+`.github/workflows/azure-static-web-apps.yml` publishes the site to **Azure
+Static Web Apps** on every push to `main`. It needs one thing that is not in
+this repository, and cannot be:
+
+1. In the Azure portal, create a **Static Web App**. Choose the **Free** plan,
+   and when it asks about deployment source pick **Other** rather than GitHub —
+   the workflow here does that job.
+2. Copy its **deployment token** (Overview -> Manage deployment token).
+3. In this repository: **Settings -> Secrets and variables -> Actions -> New
+   repository secret**, named exactly `AZURE_STATIC_WEB_APPS_API_TOKEN`.
+
+Until that secret exists the workflow runs and fails at the deploy step. That
+is expected, and nothing is published in the meantime.
+
+The repository can stay **private** throughout. This is the main reason to use
+Azure here rather than GitHub Pages, which on the free plan only serves public
+repositories.
+
+`staticwebapp.config.json` sets the serving rules: `sw.js` is never cached, so
+a new version reaches people on their next visit; the icons are cached for a
+week; `.webmanifest` is served with the right MIME type; and a few security
+headers are added, including `X-Frame-Options: DENY`, which does the job
+`frame-ancestors` cannot do from a `<meta>` tag.
+
+### Other ways to host it
+
+Any static host works, with no code changes: SharePoint, an intranet web
+server, an S3 bucket, Netlify. **Prefer HTTPS** — browsers only allow service
+workers and notifications on a secure origin, so plain HTTP costs you offline
+mode and desktop notifications.
+
 ## The files
 
 | Path | What it is |
