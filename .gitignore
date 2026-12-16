@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# OneDrive leftovers
+*.tmp
+~$*
+
+# Claude Code local settings — machine-specific, may hold permissions
+.claude/settings.local.json

@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; worker-src 'self'; manifest-src 'self' file:; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' file: https://fonts.gstatic.com; img-src 'self' file: data:; connect-src 'self' file:; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Friendly Reminder — a calmer way to get through the day</title>
+<meta name="description" content="A planner with a virtual pet that hops over to remind you to drink water, stretch, take your medicine and log off on time. Works in any browser, stores everything on your own device.">
+<meta name="theme-color" content="#2f8f99">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Reminder">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-head" id="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="var(--water)" opacity=".16"/>
+        <path d="M8 30q8-7 16 0t16 0" stroke="var(--water)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M8 38q8-7 16 0t16 0" stroke="var(--water)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>
+        <circle cx="24" cy="15" r="6" fill="var(--lily)"/>
+      </svg>
+      Friendly Reminder
+    </a>
+    <nav class="site-nav" aria-label="Page sections">
+      <a href="#pip">Meet Pip</a>
+      <a href="#what">What it does</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#teams">For teams</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <button class="iconbtn" id="btn-theme" type="button" aria-label="Switch between light and dark">🌙</button>
+    <a class="btn btn--primary" href="app.html">Open the app</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===================== Hero ===================== -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div>
+        <span class="pill">🪷 Works in any browser · nothing to install</span>
+        <h1 style="margin-top:16px">The reminder that <em>comes to find you</em></h1>
+        <p class="hero__lead">
+          Friendly Reminder is a quiet day planner with a small frog called Pip living in the corner.
+          When it is time to drink water, stand up, take your medicine or finally log off,
+          Pip hops over and says so — out loud, in person, not buried in a list you forgot to open.
+        </p>
+        <div class="row hero__cta">
+          <a class="btn btn--primary btn--lg" href="app.html">Open Friendly Reminder →</a>
+          <a class="btn btn--ghost btn--lg" href="#pip">Meet Pip first</a>
+          <button class="btn btn--ghost btn--lg" data-install type="button" hidden>⬇️ Install as an app</button>
+        </div>
+        <p class="hero__note">You set a passcode the first time, and that is the whole of it.
+           No account, no email, no server — your details never leave your own computer.</p>
+      </div>
+
+      <!-- Live demo panel, floating in 3D -->
+      <div class="demo3d" id="demo3d">
+        <div class="demo3d__orb demo3d__orb--1" aria-hidden="true"></div>
+        <div class="demo3d__orb demo3d__orb--2" aria-hidden="true"></div>
+        <div class="demo3d__orb demo3d__orb--3" aria-hidden="true"></div>
+        <div class="demo3d__card">
+      <div class="demo" id="demo">
+        <div class="demo__head">
+          <span class="demo__dot"></span><span class="demo__dot"></span><span class="demo__dot"></span>
+          <span class="demo__title">Friendly Reminder · 14:32</span>
+        </div>
+        <div class="demo__pet-wrap">
+          <div class="demo__pet" id="demo-pet" aria-hidden="true"></div>
+        </div>
+        <div class="demo__bubble">
+          <b id="demo-label">Drink a glass of water</b>
+          <p id="demo-message">A glass now keeps the afternoon slump away.</p>
+          <div class="row">
+            <button class="btn btn--primary btn--sm" type="button" id="demo-done">Done</button>
+            <button class="btn btn--sm" type="button" id="demo-snooze">Snooze 10 min</button>
+          </div>
+        </div>
+        <div class="demo__ticker">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="demo-next">Next: rest your eyes, in 18 min</span>
+        </div>
+      </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Meet Pip ===================== -->
+  <section class="band" id="pip">
+    <div class="wrap">
+      <div class="split reveal">
+        <div>
+          <span class="pill">🐸 Your reminder, with a face</span>
+          <h2 style="margin-top:14px">Pip does the remembering so you don't have to</h2>
+          <p>
+            Most reminder apps put a number on an icon and hope you look. Pip is harder to ignore
+            and much easier to forgive — it arrives with one thing, says it kindly, and gets out of your way.
+          </p>
+          <ul class="ticklist">
+            <li>Hops in with an animation, a soft two-note chime and a desktop notification, even when the tab is in the background.</li>
+            <li>One reminder at a time. If several come due at once they queue up politely instead of piling on.</li>
+            <li>Every nudge has <b>Done</b>, <b>Snooze 10 minutes</b> and <b>Not today</b>. Saying no is a normal answer.</li>
+            <li>Pip's mood follows your day — thirsty by mid-morning if you haven't had a drop, proud once you hit your goal, sleepy after ten.</li>
+            <li>Look after yourself and Pip grows: a lily pad, then a leaf, then a flower. Five levels in all.</li>
+            <li>Rename it, or send it for a nap. The reminders still arrive.</li>
+          </ul>
+        </div>
+        <div>
+          <div class="demo" style="box-shadow:var(--shadow)">
+            <div class="demo__pet-wrap">
+              <div class="demo__pet" id="pip-grown" aria-hidden="true"></div>
+            </div>
+            <p class="center muted" style="font-size:.86rem;margin-top:10px">Pip at level five, after a good week</p>
+            <div class="row" style="justify-content:center;margin-top:12px">
+              <button class="btn btn--sm" type="button" id="pip-cycle">Show another mood</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== What it does ===================== -->
+  <section class="band" id="what">
+    <div class="wrap">
+      <div class="sec-head is-centred reveal">
+        <h2>Six quiet pages, and that is all</h2>
+        <p>Enough to run a working day, and nothing you have to learn.</p>
+      </div>
+      <div class="features reveal">
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">🪷</div>
+          <h3>Today</h3>
+          <p>Everything open in one list. Type “team call at 4pm” and Friendly Reminder reads the time out of your own words and sets the alarm itself.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">🚀</div>
+          <h3>Work</h3>
+          <p>Tasks, projects and the questions you are waiting on answers to — kept well away from anything about your body.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">🥗</div>
+          <h3>Wellbeing</h3>
+          <p>A pond that fills as you drink, your medicine and meals for the day, and a guided one-minute breath.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">⏰</div>
+          <h3>Reminders</h3>
+          <p>Build any nudge you like — every 20 minutes, or at 09:30 and 17:30 on weekdays only. Switch each one on and off.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">🖋️</div>
+          <h3>Notes</h3>
+          <p>A lined notepad with tabs, pinning, #tag search and a 25-minute focus timer. Saves as you type.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">🌻</div>
+          <h3>Garden</h3>
+          <p>A mood check-in, a short care checklist that grows plants as you tick it, and a proper hand-over before you log off.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Reminder examples ===================== -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>It starts with five, and then it is yours</h2>
+        <p>Friendly Reminder opens with a sensible starter set. Edit them, delete them, or build your own from scratch.</p>
+      </div>
+      <div class="examples reveal">
+        <div class="example"><span class="glyph" aria-hidden="true">💧</span><div><b>Drink a glass of water</b><small>Every hour, working hours only</small></div></div>
+        <div class="example"><span class="glyph" aria-hidden="true">👀</span><div><b>Rest your eyes</b><small>Every 30 minutes · 20-20-20</small></div></div>
+        <div class="example"><span class="glyph" aria-hidden="true">🧘</span><div><b>Stand up and stretch</b><small>Every 90 minutes</small></div></div>
+        <div class="example"><span class="glyph" aria-hidden="true">🍲</span><div><b>Lunch, away from the screen</b><small>13:00 · Mon to Fri</small></div></div>
+        <div class="example"><span class="glyph" aria-hidden="true">🌇</span><div><b>Wrap up and log off</b><small>17:30 · Mon to Fri</small></div></div>
+        <div class="example"><span class="glyph" aria-hidden="true">💊</span><div><b>Anything you add yourself</b><small>Medicine, a standup, a call back</small></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== How it works ===================== -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>How a reminder reaches you</h2>
+        <p>Three steps, and Friendly Reminder handles all three while the tab is open.</p>
+      </div>
+      <div class="steps reveal">
+        <div class="step">
+          <h3>You set the shape of it</h3>
+          <p>An interval — every 20, 30, 60, 90 minutes — or set times of day on the days you choose. Mark it “working hours only” and it keeps quiet on your evening.</p>
+        </div>
+        <div class="step">
+          <h3>Friendly Reminder watches the clock</h3>
+          <p>It checks four times a minute. Shut the laptop over lunch and a reminder that came due in the meantime is still waiting when you open it, as long as it is less than 45 minutes old.</p>
+        </div>
+        <div class="step">
+          <h3>Pip delivers it in person</h3>
+          <p>A hop, a chime, a card you cannot miss and — if you allow it — a desktop notification. Then Done, Snooze, or Not today, and it is gone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Privacy ===================== -->
+  <section class="band" id="privacy">
+    <div class="wrap">
+      <div class="split reveal">
+        <div>
+          <span class="pill">🔒 Private by construction</span>
+          <h2 style="margin-top:14px">Your health notes never leave your laptop</h2>
+          <p>
+            Friendly Reminder has no back end. There is no database to breach, no company account, no analytics,
+            no cookies and nothing to opt out of — because there is nowhere for any of it to go.
+          </p>
+          <ul class="ticklist">
+            <li>Everything is kept in your browser's own local storage, on the device in front of you.</li>
+            <li>No server, no sign-up, no tracking, no third-party requests except the web font.</li>
+            <li>Nobody — not a manager, not IT, not whoever hosts the files — can see your tasks, notes, diet or health entries.</li>
+            <li>Download a backup as a plain JSON file whenever you want, and restore it on another machine.</li>
+            <li>One button erases the lot, with no copy left behind.</li>
+          </ul>
+          <p class="hint" style="margin-top:16px">
+            Worth knowing: because it lives in one browser, clearing your site data clears Friendly Reminder too. Take a backup first.
+          </p>
+        </div>
+        <div>
+          <div class="card" style="background:var(--surface-2)">
+            <h3 style="font-size:1.05rem;margin-bottom:12px">What Friendly Reminder sends over the network</h3>
+            <ul class="ticklist" style="gap:9px">
+              <li>The page itself, once.</li>
+              <li>A web font from Google Fonts.</li>
+            </ul>
+            <p class="muted" style="font-size:.9rem;margin-top:14px">
+              That is the complete list. Host the font alongside the files and it becomes one item.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== For teams ===================== -->
+  <section class="band" id="teams">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Rolling it out to your organisation</h2>
+        <p>Six static files. No build step, no dependencies, no runtime to keep patched.</p>
+      </div>
+      <div class="features reveal">
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">📁</div>
+          <h3>Drop it anywhere</h3>
+          <p>Copy the folder to any intranet share, SharePoint site, S3 bucket or GitHub Pages site. It is plain HTML, CSS and JavaScript.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">🛡️</div>
+          <h3>Nothing for security to sign off</h3>
+          <p>No back end, no stored personal data, no cookies, no analytics, no npm tree. The whole thing is readable in an afternoon.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">♿</div>
+          <h3>Keyboard and screen reader ready</h3>
+          <p>Labelled controls throughout, visible focus rings, a skip link, live regions for reminders, and it honours “reduce motion”.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">📱</div>
+          <h3>Fine on a phone</h3>
+          <p>A tab bar on small screens, a sidebar on large ones, and the same reminders either way.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">🎨</div>
+          <h3>Easy to make yours</h3>
+          <p>Colours, fonts and radii are CSS custom properties in one file. Change the palette to your brand in a few lines.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon" aria-hidden="true">🌗</div>
+          <h3>Light and dark</h3>
+          <p>Follows the operating system by default, with a manual switch that sticks.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== FAQ ===================== -->
+  <section class="band" id="faq">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Fair questions</h2>
+      </div>
+      <div class="faq reveal">
+        <details>
+          <summary>Do reminders work when the tab is closed?</summary>
+          <p>No. Friendly Reminder runs entirely in the page, so the tab has to be open — pinned in the background is plenty. Reopen it later and anything that came due in the last 45 minutes is still waiting for you.</p>
+        </details>
+        <details>
+          <summary>Do I have to create an account?</summary>
+          <p>No account, no. The first time you open it you fill in a few details and choose a passcode, and after that the passcode unlocks it. All of that is stored on your own computer — there is no server to register with, nothing is emailed, and nobody administers it. The passcode locks the screen so a colleague cannot read your notes over your shoulder; it is a curtain, not a safe.</p>
+        </details>
+        <details>
+          <summary>Will it nag me?</summary>
+          <p>Only as much as you ask it to. Every reminder can be snoozed or skipped for the day, each one has an on/off switch, and “working hours only” keeps them out of your evenings and weekends. Pip can also be sent for a nap.</p>
+        </details>
+        <details>
+          <summary>What if my doctor limits how much I drink?</summary>
+          <p>Say so in your details and Friendly Reminder switches the water reminders off and stops mentioning it. The pond stays, in case you still want to count.</p>
+        </details>
+        <details>
+          <summary>Can my colleagues or my employer see what I write?</summary>
+          <p>No. Nothing is uploaded anywhere. Your tasks, notes, diet and health entries exist only in your own browser's storage on your own device.</p>
+        </details>
+        <details>
+          <summary>Does it work offline?</summary>
+          <p>Once the page has loaded, yes — everything after that runs locally. Only the web font comes from the internet, and the page reads perfectly well without it.</p>
+        </details>
+        <details>
+          <summary>How do I move my setup to a new laptop?</summary>
+          <p>Settings → Download a backup gives you a JSON file. On the new machine, Settings → Restore a backup, and everything comes back, reminders included.</p>
+        </details>
+        <details>
+          <summary>Is it a replacement for Outlook or Jira?</summary>
+          <p>Not at all. It holds the small things that fall between the tools — the glass of water, the tablet at eleven, the question you are still waiting on, the note you would have lost.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== Closing ===================== -->
+  <section class="band">
+    <div class="wrap">
+      <div class="closing reveal">
+        <h2>Open it, name yourself, and let Pip take it from there</h2>
+        <p>It takes about twenty seconds to set up, and the first reminder arrives on its own.</p>
+        <div class="row" style="justify-content:center">
+          <a class="btn btn--primary btn--lg" href="app.html">Open Friendly Reminder →</a>
+          <a class="btn btn--ghost btn--lg" href="#what">See what is inside</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <span>🪷 Friendly Reminder</span>
+    <span class="grow"></span>
+    <span>Everything stays on your device.</span>
+    <a href="app.html">Open the app</a>
+  </div>
+</footer>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/pet.js"></script>
+<script src="assets/js/site.js"></script>
+<script src="assets/js/pwa.js"></script>
+</body>
+</html>

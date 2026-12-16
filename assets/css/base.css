@@ -1,0 +1,283 @@
+/* ==========================================================================
+   Friendly Reminder — design tokens and shared primitives
+   Used by both the landing page (site.css) and the app (app.css)
+   ========================================================================== */
+
+:root {
+  /* Lake palette — light */
+  --bg:        #eaf2f1;
+  --bg-2:      #dfeae9;
+  --surface:   #f9fcfb;
+  --surface-2: #f1f7f6;
+  --ink:       #16343a;
+  --ink-soft:  #4e6c72;
+  --ink-faint: #7b969b;
+  --line:      #cfe0de;
+
+  --water:     #2f8f99;
+  --water-ink: #ffffff;
+  --water-dim: #e2f0f0;
+  --lily:      #d9768f;
+  --lily-dim:  #fbe8ec;
+  --sun:       #d79a2b;
+  --sun-dim:   #fbf0d9;
+  --moss:      #4c8c5a;
+  --moss-dim:  #e4f1e5;
+
+  --radius-s: 10px;
+  --radius:   16px;
+  --radius-l: 24px;
+  --radius-xl: 34px;
+
+  --shadow-s: 0 1px 2px hsl(190 30% 20% / .06), 0 2px 6px hsl(190 30% 20% / .05);
+  --shadow:   0 2px 4px hsl(190 30% 20% / .05), 0 10px 26px hsl(190 30% 20% / .09);
+  --shadow-l: 0 6px 14px hsl(190 30% 20% / .09), 0 24px 60px hsl(190 30% 20% / .16);
+
+  --font-display: "Young Serif", "Iowan Old Style", Georgia, serif;
+  --font-body: "Nunito Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+
+  --speed: 200ms;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg:        #0e2126;
+  --bg-2:      #0a1a1e;
+  --surface:   #17313745;
+  --surface:   #173137;
+  --surface-2: #1d3c43;
+  --ink:       #e6f2f0;
+  --ink-soft:  #a2bec0;
+  --ink-faint: #7a9a9d;
+  --line:      #27474e;
+
+  --water:     #5fb8c0;
+  --water-ink: #06211f;
+  --water-dim: #1b3b41;
+  --lily:      #e294aa;
+  --lily-dim:  #39242c;
+  --sun:       #e4b457;
+  --sun-dim:   #39301a;
+  --moss:      #79bd88;
+  --moss-dim:  #1d3524;
+
+  --shadow-s: 0 1px 2px #0005, 0 2px 6px #0004;
+  --shadow:   0 2px 4px #0004, 0 10px 26px #0006;
+  --shadow-l: 0 6px 14px #0005, 0 24px 60px #0008;
+
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------- *
+ * Reset
+ * --------------------------------------------------------------------- */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Class-based display rules out-specify the user agent's [hidden] rule, so
+   say it once here and let .hidden = true keep working everywhere. */
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.6 var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0;
+  letter-spacing: -.01em;
+}
+
+p { margin: 0 0 .9em; }
+p:last-child { margin-bottom: 0; }
+
+img, svg { max-width: 100%; display: block; }
+
+a { color: var(--water); text-underline-offset: 3px; }
+
+::selection { background: var(--water); color: var(--water-ink); }
+
+/* --------------------------------------------------------------------- *
+ * Focus — visible, never ugly
+ * --------------------------------------------------------------------- */
+
+:focus { outline: none; }
+:focus-visible {
+  outline: 3px solid var(--water);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------- *
+ * Buttons and form controls
+ * --------------------------------------------------------------------- */
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.btn {
+  --btn-bg: var(--surface);
+  --btn-ink: var(--ink);
+  --btn-line: var(--line);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  padding: .6em 1.1em;
+  min-height: 42px;
+  border: 1px solid var(--btn-line);
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-ink);
+  font-weight: 700;
+  font-size: .95rem;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform var(--speed) var(--ease),
+              background var(--speed) var(--ease),
+              border-color var(--speed) var(--ease),
+              box-shadow var(--speed) var(--ease);
+}
+.btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-s); }
+.btn:active { transform: translateY(0) scale(.98); }
+
+.btn--primary {
+  --btn-bg: var(--water);
+  --btn-ink: var(--water-ink);
+  --btn-line: var(--water);
+  box-shadow: 0 4px 14px hsl(from var(--water) h s l / .35);
+}
+.btn--ghost { --btn-bg: transparent; }
+.btn--quiet {
+  --btn-bg: transparent;
+  --btn-line: transparent;
+  --btn-ink: var(--ink-soft);
+  font-weight: 400;
+}
+.btn--quiet:hover { --btn-bg: var(--surface-2); }
+.btn--danger { --btn-ink: var(--lily); --btn-line: var(--lily); }
+.btn--sm { min-height: 34px; padding: .35em .8em; font-size: .85rem; }
+.btn--lg { min-height: 52px; padding: .75em 1.6em; font-size: 1.05rem; }
+.btn[aria-pressed="true"] { --btn-bg: var(--water); --btn-ink: var(--water-ink); --btn-line: var(--water); }
+.btn:disabled { opacity: .45; cursor: not-allowed; transform: none; }
+
+.field {
+  width: 100%;
+  padding: .6em .85em;
+  min-height: 42px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  transition: border-color var(--speed) var(--ease), box-shadow var(--speed) var(--ease);
+}
+.field:focus-visible {
+  outline: none;
+  border-color: var(--water);
+  box-shadow: 0 0 0 3px hsl(from var(--water) h s l / .25);
+}
+.field::placeholder { color: var(--ink-faint); }
+
+select.field {
+  appearance: none;
+  padding-right: 2.2em;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: calc(100% - 17px) 50%, calc(100% - 12px) 50%;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+
+label { font-weight: 700; font-size: .9rem; }
+.label-row { display: block; margin-bottom: 14px; }
+.label-row > span { display: block; margin-bottom: 5px; }
+.hint { color: var(--ink-soft); font-size: .85rem; font-weight: 400; }
+
+/* --------------------------------------------------------------------- *
+ * Layout helpers
+ * --------------------------------------------------------------------- */
+
+.wrap { width: min(1120px, 100% - 40px); margin-inline: auto; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.stack > * + * { margin-top: var(--gap, 12px); }
+.spread { display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.center { text-align: center; }
+.muted { color: var(--ink-soft); }
+.grow { flex: 1 1 auto; min-width: 0; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  padding: 22px;
+  box-shadow: var(--shadow-s);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  padding: .25em .7em;
+  border-radius: 999px;
+  background: var(--water-dim);
+  color: var(--water);
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 12px; top: -60px;
+  z-index: 999;
+  padding: 10px 16px;
+  background: var(--water);
+  color: var(--water-ink);
+  border-radius: var(--radius-s);
+  font-weight: 700;
+  text-decoration: none;
+  transition: top var(--speed) var(--ease);
+}
+.skip-link:focus { top: 12px; }
+
+/* --------------------------------------------------------------------- *
+ * Motion
+ * --------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}

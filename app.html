@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; script-src 'self' file:; worker-src 'self'; manifest-src 'self' file:; style-src 'self' file: 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' file: https://fonts.gstatic.com; img-src 'self' file: data:; connect-src 'self' file:; base-uri 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Friendly Reminder — your day</title>
+<meta name="description" content="A calm planner with a virtual pet that reminds you to drink water, move, take your medicine and log off on time.">
+<meta name="theme-color" content="#2f8f99">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪷</text></svg>">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Reminder">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body data-page="today">
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ================= First-run setup (mandatory) ================= -->
+<div class="gate" id="gate" hidden>
+  <div class="gate__inner">
+      <div class="scene" id="gate-scene" aria-hidden="true">
+      <div class="scene__stage">
+        <div class="scene__ring scene__ring--a"></div>
+        <div class="scene__ring scene__ring--b"></div>
+        <div class="scene__ring scene__ring--c"></div>
+        <div class="scene__pad scene__pad--1"></div>
+        <div class="scene__pad scene__pad--2"></div>
+        <div class="scene__pad scene__pad--3"></div>
+        <div class="scene__pip" id="gate-pip"></div>
+        <div class="scene__glass scene__glass--1">💧</div>
+        <div class="scene__glass scene__glass--2">⏰</div>
+        <div class="scene__glass scene__glass--3">🌿</div>
+      </div>
+    </div>
+
+    <form class="gate__card" id="gate-form" novalidate>
+      <p class="gate__eyebrow">Friendly Reminder</p>
+      <h1 class="gate__h">Let’s set you up</h1>
+      <p class="gate__sub">These details stay on this computer and are never sent
+         anywhere. Your workplace cannot see them, and neither can I.</p>
+
+      <div class="grid-2">
+        <label class="label-row"><span>Your name <i class="req">required</i></span>
+          <input class="field" id="g-name" autocomplete="name" maxlength="60" placeholder="Your full name"></label>
+        <label class="label-row"><span>Date of birth <i class="req">required</i></span>
+          <input class="field" type="date" id="g-dob"></label>
+      </div>
+
+      <label class="label-row"><span>What you do here <i class="req">required</i></span>
+        <input class="field" id="g-role" autocomplete="organization-title" maxlength="60"
+               placeholder="Data analyst, branch manager…"></label>
+
+      <label class="label-row"><span>Diet notes <i class="req">required</i></span>
+        <input class="field" id="g-diet" maxlength="120" placeholder="Vegetarian, no dairy…"></label>
+      <label class="tick"><input type="checkbox" id="g-diet-none"> <span>Nothing to note</span></label>
+
+      <label class="label-row"><span>Anything health-wise to keep in mind <i class="req">required</i></span>
+        <input class="field" id="g-health" maxlength="120" placeholder="Migraines, back pain…"></label>
+      <label class="tick"><input type="checkbox" id="g-health-none"> <span>Nothing to note</span></label>
+
+      <hr class="gate__rule">
+
+      <div class="grid-2">
+        <label class="label-row"><span>Choose a passcode <i class="req">required</i></span>
+          <input class="field" type="password" id="g-pass" autocomplete="new-password"
+                 maxlength="64" placeholder="At least 4 characters"></label>
+        <label class="label-row"><span>Type it again <i class="req">required</i></span>
+          <input class="field" type="password" id="g-pass2" autocomplete="new-password" maxlength="64"></label>
+      </div>
+
+      <div class="gate__warn">
+        <strong>Please do not reuse your work or email password.</strong>
+        This passcode locks the screen so nobody can read your notes over your
+        shoulder or on your unlocked laptop. It is not bank-grade security:
+        someone who knows their way around a browser could get past it. Pick
+        something you have never used anywhere else.
+      </div>
+
+      <p class="gate__err" id="gate-err" role="alert" hidden></p>
+
+      <button class="btn btn--primary btn--lg gate__go" type="submit">Create my space →</button>
+      <p class="gate__foot">No account is created. Nothing leaves this browser.</p>
+    </form>
+  </div>
+</div>
+
+<!-- ================= Lock screen ================= -->
+<div class="gate gate--lock" id="lock" hidden>
+  <div class="gate__inner gate__inner--narrow">
+      <div class="scene" id="lock-scene" aria-hidden="true">
+      <div class="scene__stage">
+        <div class="scene__ring scene__ring--a"></div>
+        <div class="scene__ring scene__ring--b"></div>
+        <div class="scene__ring scene__ring--c"></div>
+        <div class="scene__pad scene__pad--1"></div>
+        <div class="scene__pad scene__pad--2"></div>
+        <div class="scene__pad scene__pad--3"></div>
+        <div class="scene__pip" id="lock-pip"></div>
+        <div class="scene__glass scene__glass--1">💧</div>
+        <div class="scene__glass scene__glass--2">⏰</div>
+        <div class="scene__glass scene__glass--3">🌿</div>
+      </div>
+    </div>
+
+    <form class="gate__card gate__card--narrow" id="lock-form" novalidate>
+      <p class="gate__eyebrow">Friendly Reminder</p>
+      <h1 class="gate__h" id="lock-h">Welcome back</h1>
+      <p class="gate__sub" id="lock-sub">Type your passcode to unlock your day.</p>
+
+      <label class="label-row"><span>Passcode</span>
+        <input class="field" type="password" id="lock-pass" autocomplete="current-password"
+               maxlength="64" placeholder="Your passcode"></label>
+
+      <p class="gate__err" id="lock-err" role="alert" hidden></p>
+
+      <button class="btn btn--primary btn--lg gate__go" type="submit">Unlock</button>
+      <button class="btn btn--quiet gate__forgot" id="lock-forgot" type="button">I have forgotten it</button>
+    </form>
+  </div>
+</div>
+
+<div class="app">
+
+  <!-- ================= Sidebar (desktop) ================= -->
+  <aside class="side">
+    <a class="side__brand" href="index.html">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22" fill="var(--water)" opacity=".16"/>
+        <path d="M8 30q8-7 16 0t16 0" stroke="var(--water)" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M8 38q8-7 16 0t16 0" stroke="var(--water)" stroke-width="3" fill="none" stroke-linecap="round" opacity=".5"/>
+        <circle cx="24" cy="15" r="6" fill="var(--lily)"/>
+      </svg>
+      Friendly Reminder
+    </a>
+
+    <nav id="nav" aria-label="Sections">
+      <a class="navlink" href="#today"><span class="navlink__icon">🪷</span> Today</a>
+      <a class="navlink" href="#work"><span class="navlink__icon">🚀</span> Work</a>
+      <a class="navlink" href="#tracker"><span class="navlink__icon">⏱️</span> Tracker</a>
+      <a class="navlink" href="#wellbeing"><span class="navlink__icon">🥗</span> Wellbeing</a>
+      <a class="navlink" href="#reminders"><span class="navlink__icon">⏰</span> Reminders <span class="navlink__badge" id="nav-count" hidden>0</span></a>
+      <a class="navlink" href="#notes"><span class="navlink__icon">🖋️</span> Notes</a>
+      <a class="navlink" href="#garden"><span class="navlink__icon">🌻</span> Garden</a>
+    </nav>
+
+    <div class="side__foot">
+      <button class="btn btn--ghost btn--sm" id="btn-profile" type="button">👤 My details</button>
+      <button class="btn btn--ghost btn--sm" id="btn-settings" type="button">⚙️ Settings</button>
+    </div>
+  </aside>
+
+  <!-- ================= Main ================= -->
+  <main class="main" id="main">
+
+    <div class="topbar">
+      <div class="topbar__text">
+        <h1 id="greet">Hello</h1>
+        <p class="topbar__date" id="today-date"></p>
+      </div>
+      <div class="topbar__tools">
+        <button class="iconbtn" id="btn-theme" type="button" aria-label="Switch between light and dark">🌙</button>
+        <button class="iconbtn" id="btn-pet" type="button" aria-pressed="true" aria-label="Show or hide Pip">🐸</button>
+        <button class="iconbtn only-narrow" id="btn-profile-m" type="button" aria-label="My details">👤</button>
+        <button class="iconbtn only-narrow" id="btn-settings-m" type="button" aria-label="Settings">⚙️</button>
+        <button class="iconbtn" data-install type="button" aria-label="Install Friendly Reminder as an app" title="Install as an app" hidden>⬇️</button>
+      </div>
+    </div>
+
+    <!-- ---------------- Today ---------------- -->
+    <section class="page" id="page-today">
+      <div class="page__intro">
+        <span class="page__intro__emoji" aria-hidden="true">🪷</span>
+        <h2>Today</h2>
+        <p id="intro-today">Everything due today, in one quiet place.</p>
+      </div>
+
+      <div class="notice" id="notify-nudge" hidden>
+        <span class="notice__ic" aria-hidden="true">🔔</span>
+        <div class="notice__body">
+          <b id="notify-title">Let Pip reach you in other tabs</b>
+          <p id="notify-text">Right now Pip can only tap you on the shoulder while this tab is
+             on screen. Switch desktop notifications on and your reminders reach you even when
+             you are working in another tab, another window, or another app.</p>
+        </div>
+        <button class="btn btn--primary" id="notify-on" type="button">Turn them on</button>
+      </div>
+
+      <div class="welcome" id="welcome" hidden>
+        <div class="welcome__pip" id="welcome-pip" aria-hidden="true"></div>
+        <div class="welcome__body">
+          <h2>You are already set up</h2>
+          <p>There is no account and nothing to sign in to. Friendly Reminder is working from this
+             moment — Pip is watching the clock, and your first reminder will arrive on its own.</p>
+          <div class="row">
+            <button class="btn btn--primary" id="welcome-name" type="button">Add a few details</button>
+            <button class="btn btn--quiet" id="welcome-skip" type="button">No thanks, just start</button>
+          </div>
+          <p class="hint" style="margin-top:10px">Details are optional and only ever kept on this device.
+             You can add or change them later from <b>My details</b>.</p>
+        </div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <h2 class="sec">Add something</h2>
+      <div class="composer">
+        <div class="composer__main">
+          <input class="field" type="text" id="ci-title" placeholder="What is on your mind?" aria-label="What is it?" autocomplete="off">
+          <button class="btn btn--primary" id="ci-add" type="button">Add</button>
+        </div>
+        <div class="composer__opts">
+          <select class="field" id="ci-kind" aria-label="Type">
+            <option>Task</option><option>Project</option><option>Query</option>
+            <option>Medicine</option><option>Meal</option><option>Note</option>
+          </select>
+          <input class="field" type="datetime-local" id="ci-due" aria-label="Due date and alarm time">
+        </div>
+        <p class="hint">Tip: include a time in the words — “team call at 4pm”, “send report tomorrow 9am” — and Friendly Reminder sets the alarm for you.</p>
+      </div>
+
+      <h2 class="sec">Your day <span class="count" id="count-today"></span></h2>
+      <div class="filters" id="filters"></div>
+      <ul class="list" id="list-today"></ul>
+    </section>
+
+    <!-- ---------------- Work ---------------- -->
+    <section class="page" id="page-work" hidden>
+      <div class="page__intro">
+        <span class="page__intro__emoji" aria-hidden="true">🚀</span>
+        <h2>Work</h2>
+        <p>Tasks, projects and open questions. Nothing about your body lives here.</p>
+      </div>
+      <div class="stats" id="stats-work"></div>
+      <h2 class="sec">Open <span class="count" id="count-work"></span></h2>
+      <ul class="list" id="list-work"></ul>
+      <h2 class="sec">Done today</h2>
+      <ul class="list" id="list-work-done"></ul>
+    </section>
+
+    <!-- ---------------- Wellbeing ---------------- -->
+    <section class="page" id="page-wellbeing" hidden>
+      <div class="page__intro">
+        <span class="page__intro__emoji" aria-hidden="true">🥗</span>
+        <h2>Wellbeing</h2>
+        <p id="profile-line">Water, medicine and meals.</p>
+      </div>
+
+      <div class="card pond-card">
+        <div class="pond" role="img" id="pond" aria-label="Water progress">
+          <div class="pond__fill" id="pond-fill"></div>
+          <div class="pond__fill" id="pond-fill-2"></div>
+          <div class="pond__label"><b id="pond-count">0</b><span id="pond-goal">of 8 glasses</span></div>
+        </div>
+        <div>
+          <h3 style="font-size:1.1rem;margin-bottom:6px">Water</h3>
+          <p class="muted" id="water-note">Small sips, often. Pip will remind you.</p>
+          <div class="row">
+            <button class="btn btn--primary" id="btn-drink" type="button">💧 I drank a glass</button>
+            <button class="btn btn--quiet btn--sm" id="btn-undrink" type="button">Undo</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="sec">Medicine and meals <span class="count" id="count-well"></span></h2>
+      <ul class="list" id="list-well"></ul>
+
+      <h2 class="sec">A one-minute breath</h2>
+      <div class="card center">
+        <p class="muted">Follow the circle. Four counts in, six counts out, six times over.</p>
+        <div class="breath" id="breath">
+          <div class="breath__ring" id="breath-ring">
+            <span id="breath-word">Ready</span>
+          </div>
+        </div>
+        <button class="btn btn--primary" id="btn-breathe" type="button">Start the minute</button>
+      </div>
+    </section>
+
+    <!-- ---------------- Reminders ---------------- -->
+    <section class="page" id="page-reminders" hidden>
+      <div class="page__intro">
+        <span class="page__intro__emoji" aria-hidden="true">⏰</span>
+        <h2>Reminders</h2>
+        <p>Pip delivers every one of these in person. Add anything you want to be nudged about.</p>
+      </div>
+
+      <div class="row" style="margin-bottom:16px">
+        <button class="btn btn--primary" id="btn-add-reminder" type="button">＋ New reminder</button>
+        <button class="btn" id="btn-test-reminder" type="button">Preview one now</button>
+        <button class="btn" id="btn-share-reminders" type="button">🔗 Share this set</button>
+        <button class="btn btn--quiet btn--sm" id="btn-restore-reminders" type="button">Restore the starter set</button>
+      </div>
+
+      <ul class="list" id="list-reminders"></ul>
+
+      <h2 class="sec">How Pip reaches you</h2>
+      <div class="card stack" style="--gap:14px">
+        <div class="spread">
+          <div class="grow">
+            <b>Desktop notifications</b>
+            <div class="hint" id="notif-state">Pip can pop up even when this tab is in the background.</div>
+          </div>
+          <button class="switch" id="sw-notify" role="switch" aria-checked="false" aria-label="Desktop notifications"></button>
+        </div>
+        <div class="spread">
+          <div class="grow">
+            <b>Chime</b>
+            <div class="hint">A soft two-note sound with each reminder.</div>
+          </div>
+          <button class="switch" id="sw-sound" role="switch" aria-checked="true" aria-label="Reminder sound"></button>
+        </div>
+        <div class="grid-2">
+          <label class="label-row"><span>Working day starts</span>
+            <input class="field" type="time" id="work-start"></label>
+          <label class="label-row"><span>Working day ends</span>
+            <input class="field" type="time" id="work-end"></label>
+        </div>
+        <p class="hint">Reminders marked “working hours only” stay quiet outside this window.</p>
+      </div>
+    </section>
+
+    <!-- ---------------- Notes ---------------- -->
+    <section class="page" id="page-notes" hidden>
+      <div class="page__intro">
+        <span class="page__intro__emoji" aria-hidden="true">🖋️</span>
+        <h2>Notes</h2>
+        <p>The first line becomes the title. Everything saves as you type.</p>
+      </div>
+
+      <div class="row" style="margin-bottom:10px">
+        <input class="field grow" type="search" id="note-search" placeholder="Search words or #tags" aria-label="Search notes" style="min-width:160px">
+        <button class="btn btn--primary btn--sm" id="note-new" type="button">＋ New</button>
+        <button class="btn btn--sm" id="note-pin" type="button">Pin</button>
+        <button class="btn btn--sm btn--danger" id="note-del" type="button">Delete</button>
+      </div>
+
+      <div class="notes-tabs" id="note-tabs"></div>
+      <textarea class="pad" id="pad" aria-label="Note contents" placeholder="Start writing…"></textarea>
+      <div class="spread" style="margin-top:10px">
+        <p class="hint" id="note-count"></p>
+        <button class="btn btn--sm" id="btn-focus" type="button">🎯 Start 25-minute focus</button>
+      </div>
+    </section>
+
+    <!-- ---------------- Tracker --------------- -->
+    <section class="page" id="page-tracker" hidden>
+      <div class="page__intro">
+        <span class="page__intro__emoji" aria-hidden="true">⏱️</span>
+        <h2>Tracker</h2>
+        <p>Start the clock on what you are doing. Over a week it shows where
+           your hours actually went — not where you thought they went.</p>
+      </div>
+
+      <div class="trk">
+        <div class="trk__face">
+          <div class="trk__ring" id="trk-ring" aria-hidden="true"></div>
+          <div class="trk__read">
+            <strong id="trk-clock">00:00:00</strong>
+            <span id="trk-on">Nothing running</span>
+          </div>
+        </div>
+        <div class="trk__ctl">
+          <label class="label-row"><span>What are you working on?</span>
+            <input class="field" id="trk-label" list="trk-suggest"
+                   placeholder="Quarterly figures, client call, inbox…" maxlength="60">
+          </label>
+          <datalist id="trk-suggest"></datalist>
+          <label class="label-row"><span>…or pick something already on your Work list</span>
+            <select class="field" id="trk-pick">
+              <option value="">Choose a task…</option>
+            </select>
+          </label>
+          <div class="row">
+            <button class="btn btn--primary btn--lg" id="trk-go" type="button">▶ Start</button>
+            <button class="btn btn--ghost" id="trk-add" type="button">+ Add time by hand</button>
+          </div>
+          <p class="hint">The clock keeps running while you move around the app. It stops if you close the tab.</p>
+        </div>
+      </div>
+
+      <div class="stats" id="trk-stats"></div>
+
+      <h2 class="sec">Today, stretch by stretch <span class="count" id="trk-daynote"></span></h2>
+      <div class="trk__log" id="trk-log"></div>
+
+      <h2 class="sec">The last eight weeks <span class="count" id="trk-heatnote"></span></h2>
+      <div class="heat" id="trk-heat"></div>
+      <div class="heat__key">
+        <span>Less</span>
+        <i class="heat__sw" data-lvl="0"></i><i class="heat__sw" data-lvl="1"></i>
+        <i class="heat__sw" data-lvl="2"></i><i class="heat__sw" data-lvl="3"></i>
+        <i class="heat__sw" data-lvl="4"></i>
+        <span>More</span>
+      </div>
+
+      <h2 class="sec">Where the time went <span class="count" id="trk-topnote"></span></h2>
+      <div class="trk__bars" id="trk-bars"></div>
+    </section>
+
+    <!-- ---------------- Garden ---------------- -->
+    <section class="page" id="page-garden" hidden>
+      <div class="page__intro">
+        <span class="page__intro__emoji" aria-hidden="true">🌻</span>
+        <h2>Garden</h2>
+        <p>Look after yourself and things grow. This page is only ever for you.</p>
+      </div>
+
+      <h2 class="sec">How are you right now?</h2>
+      <div class="moods" id="moods"></div>
+      <p id="mood-reply" role="status" class="muted" style="margin-top:10px"></p>
+
+      <h2 class="sec">Pip</h2>
+      <div class="card spread">
+        <div class="welcome-pet" id="garden-pet" style="margin:0;width:88px" aria-hidden="true"></div>
+        <div class="grow">
+          <b id="pet-level">Level 1</b>
+          <div class="hint" id="pet-blurb"></div>
+        </div>
+        <div class="center">
+          <div style="font:400 1.6rem/1 var(--font-display);color:var(--water)" id="streak">0</div>
+          <div class="hint">day streak</div>
+        </div>
+      </div>
+
+      <h2 class="sec">Your week <span class="count" id="week-note"></span></h2>
+      <div class="card">
+        <div class="week" id="week"></div>
+      </div>
+
+      <h2 class="sec">Today's care</h2>
+      <div class="plants" id="plants"></div>
+      <div class="stack" id="care" style="--gap:7px;margin-top:14px"></div>
+
+      <h2 class="sec">Before you log off</h2>
+      <div class="card">
+        <p class="muted">A clean handover to tomorrow, so none of it follows you home.</p>
+        <button class="btn btn--primary" id="btn-logoff" type="button">Show me what is still open</button>
+        <p id="logoff-msg" role="status" style="margin-top:12px"></p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ================= Mobile tab bar ================= -->
+<nav class="tabbar" id="tabbar" aria-label="Sections">
+  <a href="#today"><span aria-hidden="true">🪷</span><span>Today</span></a>
+  <a href="#work"><span aria-hidden="true">🚀</span><span>Work</span></a>
+  <a href="#tracker"><span aria-hidden="true">⏱️</span><span>Tracker</span></a>
+  <a href="#wellbeing"><span aria-hidden="true">🥗</span><span>Health</span></a>
+  <a href="#reminders"><span aria-hidden="true">⏰</span><span>Reminders</span></a>
+  <a href="#notes"><span aria-hidden="true">🖋️</span><span>Notes</span></a>
+  <a href="#garden"><span aria-hidden="true">🌻</span><span>Garden</span></a>
+</nav>
+
+<!-- ================= Pip ================= -->
+<div class="pet-dock" id="pet-dock">
+  <div class="pet-say" id="pet-say" role="status" hidden></div>
+  <button class="pet" id="pet" type="button" aria-label="Pip the frog"></button>
+</div>
+
+<div class="nudge" id="nudge" role="alertdialog" aria-live="assertive" aria-label="A reminder from Pip" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<div class="confetti" id="confetti" aria-hidden="true"></div>
+
+<!-- ================= Dialogs ================= -->
+
+<dialog id="dlg-me">
+  <form method="dialog" class="dialog__in">
+    <div class="welcome-pet" id="welcome-pet" aria-hidden="true"></div>
+    <h2 id="me-title">Make it yours</h2>
+    <p>Every one of these is optional — skip the lot and Friendly Reminder works exactly the same.
+       Nothing is sent anywhere; it all stays in this browser.</p>
+
+    <div class="grid-2">
+      <label class="label-row"><span>Your name <span class="hint">(optional)</span></span>
+        <input class="field" id="f-name" autocomplete="given-name" placeholder="Just so Pip can say hello"></label>
+      <label class="label-row"><span>What you do <span class="hint">(optional)</span></span>
+        <input class="field" id="f-role" autocomplete="organization-title"></label>
+      <label class="label-row"><span>Date of birth <span class="hint">(optional)</span></span>
+        <input class="field" type="date" id="f-dob"></label>
+      <label class="label-row"><span>Call Pip something else</span>
+        <input class="field" id="f-petname" placeholder="Pip" maxlength="14"></label>
+    </div>
+    <label class="label-row"><span>Diet notes <span class="hint">(optional)</span></span>
+      <input class="field" id="f-diet" placeholder="Vegetarian, no dairy…"></label>
+    <label class="label-row"><span>Anything health-wise to keep in mind <span class="hint">(optional)</span></span>
+      <input class="field" id="f-health" placeholder="Migraines, back pain…"></label>
+    <label class="tick"><input type="checkbox" id="f-limit"> <span>My doctor limits how much I drink — skip water nudges</span></label>
+
+    <div class="dialog__foot">
+      <button class="btn btn--quiet" value="cancel" type="submit" formnovalidate>Cancel</button>
+      <button class="btn btn--primary" id="f-save" value="save" type="submit">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-reminder">
+  <form method="dialog" class="dialog__in">
+    <h2 id="r-title">New reminder</h2>
+    <p>Pip will hop over and tell you in person.</p>
+
+    <label class="label-row"><span>What should Pip say?</span>
+      <input class="field" id="r-label" required placeholder="Drink a glass of water"></label>
+
+    <div class="grid-2">
+      <label class="label-row"><span>Icon</span>
+        <select class="field" id="r-icon">
+          <option>💧</option><option>🧘</option><option>👀</option><option>🍲</option>
+          <option>💊</option><option>🚶</option><option>📞</option><option>📨</option>
+          <option>🌇</option><option>🧠</option><option>☕</option><option>⏰</option>
+        </select></label>
+      <label class="label-row"><span>How often</span>
+        <select class="field" id="r-mode">
+          <option value="interval">Every so many minutes</option>
+          <option value="daily">At set times of day</option>
+        </select></label>
+    </div>
+
+    <div id="r-interval">
+      <label class="label-row"><span>Remind me every</span>
+        <select class="field" id="r-every">
+          <option value="15">15 minutes</option><option value="20">20 minutes</option>
+          <option value="30">30 minutes</option><option value="45">45 minutes</option>
+          <option value="60" selected>1 hour</option><option value="90">1½ hours</option>
+          <option value="120">2 hours</option><option value="180">3 hours</option>
+        </select></label>
+      <label class="tick" style="margin-bottom:14px">
+        <input type="checkbox" id="r-work" checked> <span>Only during my working hours</span></label>
+    </div>
+
+    <div id="r-daily" hidden>
+      <label class="label-row"><span>At these times <span class="hint">(comma separated, 24-hour)</span></span>
+        <input class="field" id="r-times" placeholder="09:30, 13:00, 17:30"></label>
+      <div class="label-row">
+        <span>On these days</span>
+        <div class="daypick" id="r-days"></div>
+      </div>
+    </div>
+
+    <label class="label-row"><span>A kinder line underneath <span class="hint">(optional)</span></span>
+      <input class="field" id="r-message" placeholder="Just one glass. It helps more than you think."></label>
+
+    <div class="dialog__foot">
+      <button class="btn btn--danger" id="r-delete" value="delete" type="submit" formnovalidate hidden>Delete</button>
+      <button class="btn btn--quiet" value="cancel" type="submit" formnovalidate>Cancel</button>
+      <button class="btn btn--primary" id="r-save" value="save" type="submit">Save reminder</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-settings">
+  <form method="dialog" class="dialog__in">
+    <h2>Settings</h2>
+    <p>Friendly Reminder keeps everything on this device. Take a backup if you move machines.</p>
+
+    <div class="label-row">
+      <span>Appearance</span>
+      <div class="row" id="theme-pick">
+        <button class="chip" type="button" data-theme="light">Light</button>
+        <button class="chip" type="button" data-theme="dark">Dark</button>
+        <button class="chip" type="button" data-theme="auto">Match my system</button>
+      </div>
+    </div>
+
+    <label class="label-row"><span>Daily water goal</span>
+      <select class="field" id="s-goal">
+        <option value="4">4 glasses</option><option value="6">6 glasses</option>
+        <option value="8">8 glasses</option><option value="10">10 glasses</option>
+        <option value="12">12 glasses</option>
+      </select></label>
+
+    <div class="label-row">
+      <span>Your data</span>
+      <div class="row">
+        <button class="btn btn--sm" id="s-export" type="button">⬇ Download a backup</button>
+        <button class="btn btn--sm" id="s-import" type="button">⬆ Restore a backup</button>
+      </div>
+      <input type="file" id="s-file" accept="application/json,.json" hidden>
+    </div>
+
+    <div class="label-row">
+      <span>Start over</span>
+      <button class="btn btn--sm btn--danger" id="s-wipe" type="button">Erase everything on this device</button>
+    </div>
+
+    <div class="dialog__foot">
+      <button class="btn btn--primary" value="close" type="submit">Done</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-share">
+  <form method="dialog" class="dialog__in">
+    <h2>Share your reminders</h2>
+    <p>This link carries your reminder set and nothing else — no tasks, no notes, no
+       personal details. Anyone who opens it can add the whole set in one click.</p>
+    <label class="label-row"><span>Link</span>
+      <textarea class="field" id="share-link" rows="3" readonly
+                style="min-height:auto;resize:none;font-size:.82rem"></textarea></label>
+    <p class="hint" id="share-count"></p>
+    <div class="dialog__foot">
+      <button class="btn btn--quiet" value="close" type="submit">Close</button>
+      <button class="btn btn--primary" id="share-copy" value="close" type="button">Copy link</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-pack">
+  <form method="dialog" class="dialog__in">
+    <h2>A shared reminder set</h2>
+    <p id="pack-intro">Someone sent you these. Adding them will not touch anything you already have.</p>
+    <ul class="list" id="pack-list" style="max-height:40vh;overflow:auto"></ul>
+    <div class="dialog__foot">
+      <button class="btn btn--quiet" value="cancel" type="submit" formnovalidate>No thanks</button>
+      <button class="btn btn--primary" value="add" type="submit">Add them</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="assets/js/store.js"></script>
+<script src="assets/js/reminders.js"></script>
+<script src="assets/js/pet.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/pwa.js"></script>
+</body>
+</html>
